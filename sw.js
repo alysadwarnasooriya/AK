@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceylon-scenic-rails-v1';
+const CACHE_NAME = 'ceylon-scenic-rails-v2';
 const ASSETS = [
   './',
   './index.html',
