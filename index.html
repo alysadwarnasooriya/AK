@@ -2,736 +2,243 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f4c3a">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Scenic Rails: Train & Stay</title>
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f5132">
     <link rel="apple-touch-icon" href="logo.png">
-    <title>Ceylon Scenic Rails - Tourist Companion & Stays</title>
+
+    <!-- Travelpayouts Drive Monetization Script (ID: 628372) -->
+    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+      (function () {
+          var script = document.createElement("script");
+          script.async = 1;
+          script.setAttribute("data-cmp-ab","2");
+          script.src = 'https://emrldtp.cc/NjI4Mzcy.js?t=628372';
+          document.head.appendChild(script);
+      })();
+    </script>
+
     <style>
         :root {
-            --primary: #0f4c3a;
-            --primary-light: #1b6b53;
-            --accent: #e67e22;
-            --gold: #d97706;
+            --primary: #0f5132;
+            --primary-light: #198754;
+            --accent: #f59e0b;
             --bg: #f4f7f5;
-            --card-bg: #ffffff;
+            --card: #ffffff;
             --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
+            --muted: #64748b;
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            padding-bottom: 90px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 75px; }
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            background: linear-gradient(135deg, #0b3b24, #157347);
             color: white;
-            padding: 18px 16px 16px;
-            border-bottom-left-radius: 22px;
-            border-bottom-right-radius: 22px;
-            box-shadow: 0 4px 12px rgba(15, 76, 58, 0.2);
+            padding: 18px 16px;
+            text-align: center;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
         }
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        header h1 {
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-        header p {
-            font-size: 0.8rem;
-            opacity: 0.9;
-            margin-top: 2px;
-        }
-        .badge-offline {
-            background: rgba(255, 255, 255, 0.22);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.68rem;
-            font-weight: 600;
-        }
-        .container {
-            padding: 14px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .section {
-            display: none;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-        .section.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        header h1 { font-size: 1.35rem; letter-spacing: 0.5px; }
+        header p { font-size: 0.8rem; opacity: 0.9; margin-top: 3px; }
+        .container { max-width: 600px; margin: auto; padding: 14px; }
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
         .card {
-            background: var(--card-bg);
-            border-radius: 16px;
+            background: var(--card);
+            border-radius: 14px;
             padding: 16px;
             margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            border: 1px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary);
         }
-        .card h2 {
-            font-size: 1.05rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .card p {
-            font-size: 0.88rem;
-            line-height: 1.5;
-            color: var(--text-muted);
-        }
+        .card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 8px; }
+        .card p { font-size: 0.9rem; line-height: 1.5; color: #334155; }
+        
         select, input {
             width: 100%;
-            padding: 11px 12px;
+            padding: 11px;
             border-radius: 10px;
-            border: 1px solid var(--border);
-            font-size: 0.92rem;
-            background: #f8fafc;
-            color: var(--text);
-            margin-top: 6px;
-            margin-bottom: 12px;
-        }
-        .seat-box {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .seat-side {
-            flex: 1;
-            padding: 12px;
-            border-radius: 12px;
-            text-align: center;
-            border: 2px solid var(--border);
-        }
-        .seat-side.best {
-            border-color: #16a34a;
-            background: #f0fdf4;
-        }
-        .seat-side h4 {
-            font-size: 0.88rem;
-            margin-bottom: 4px;
-        }
-        .seat-side span {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-        .timeline {
-            position: relative;
-            padding-left: 22px;
-            margin-top: 12px;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 4px;
-            bottom: 4px;
-            width: 3px;
-            background: var(--primary-light);
-            border-radius: 3px;
-        }
-        .stop-item {
-            position: relative;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px dashed var(--border);
-        }
-        .stop-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-        .stop-item::before {
-            content: '';
-            position: absolute;
-            left: -20px;
-            top: 4px;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 2px solid white;
-            box-shadow: 0 0 0 2px var(--primary);
-        }
-        .stop-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-        }
-        .stop-title {
-            font-weight: 700;
-            font-size: 0.92rem;
-            color: var(--text);
-        }
-        .stop-time {
-            font-size: 0.72rem;
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .stop-view {
-            display: inline-block;
-            margin-top: 4px;
-            margin-bottom: 4px;
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #15803d;
-            background: #dcfce7;
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-        .place-card {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-        .place-card h3 {
+            border: 1px solid #cbd5e1;
             font-size: 0.95rem;
-            color: var(--primary);
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            background: #fff;
         }
-        .price-tag {
-            font-size: 0.75rem;
+        .seat-badge {
+            display: inline-block;
             background: #fef3c7;
             color: #92400e;
-            padding: 2px 8px;
+            font-weight: bold;
+            padding: 6px 12px;
             border-radius: 8px;
-            font-weight: 700;
-        }
-        .sponsored-badge {
-            font-size: 0.68rem;
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-weight: 700;
-            text-transform: uppercase;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #f59e0b;
         }
         .btn {
             display: block;
             width: 100%;
-            padding: 11px;
-            background: var(--accent);
-            color: white;
             text-align: center;
+            background: var(--primary-light);
+            color: white;
             text-decoration: none;
+            padding: 11px;
             border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.88rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 10px;
             border: none;
             cursor: pointer;
-            margin-top: 8px;
-            box-shadow: 0 3px 8px rgba(230, 126, 34, 0.25);
         }
-        .btn-secondary {
-            background: var(--primary);
-            box-shadow: 0 3px 8px rgba(15, 76, 58, 0.2);
+        .btn-accent { background: #d97706; }
+        .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+        
+        .timeline-item {
+            border-left: 2px dashed var(--primary-light);
+            padding-left: 14px;
+            margin-left: 6px;
+            margin-bottom: 12px;
+            position: relative;
         }
-        .btn-booking {
-            background: #003580;
-            box-shadow: 0 3px 8px rgba(0, 53, 128, 0.25);
+        .timeline-item::before {
+            content: "🚂";
+            position: absolute;
+            left: -11px;
+            top: -2px;
+            font-size: 0.85rem;
+            background: var(--card);
         }
-        .btn-gyg {
-            background: #ff5533;
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #334155;
+            margin-right: 5px;
+            margin-top: 5px;
         }
-        .check-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.88rem;
-        }
-        .check-item input[type="checkbox"] {
-            width: 19px;
-            height: 19px;
-            margin: 0;
-            accent-color: var(--primary);
-        }
-        .conv-result {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            padding: 12px;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 700;
-            color: #166534;
-            font-size: 0.98rem;
-        }
-        nav.bottom-nav {
+        .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: white;
+            background: #ffffff;
             display: flex;
             justify-content: space-around;
-            padding: 8px 2px 10px;
-            box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+            padding: 8px 4px;
+            box-shadow: 0 -2px 12px rgba(0,0,0,0.1);
             z-index: 200;
-            border-top: 1px solid var(--border);
         }
         .nav-btn {
             background: none;
             border: none;
-            color: var(--text-muted);
-            font-size: 0.65rem;
-            font-weight: 600;
+            color: var(--muted);
+            font-size: 0.72rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
             cursor: pointer;
-            flex: 1;
+            font-weight: 600;
         }
-        .nav-btn.active {
-            color: var(--primary);
-        }
-        .nav-icon {
-            font-size: 1.15rem;
-        }
-        .ad-banner {
-            background: #e2e8f0;
-            color: #475569;
-            text-align: center;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 0.74rem;
-            margin-top: 10px;
-            border: 1px dashed #94a3b8;
-        }
+        .nav-btn span { font-size: 1.25rem; margin-bottom: 2px; }
+        .nav-btn.active { color: var(--primary); }
+        .checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+        .checklist-item input { width: 18px; height: 18px; margin: 0; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="header-top">
-        <div>
-            <h1>🚂 Ceylon Scenic Rails</h1>
-            <p>Trains, Attractions & Stays in Sri Lanka</p>
-        </div>
-        <span class="badge-offline">100% Offline</span>
-    </div>
+    <h1>🚂 Ceylon Scenic Rails</h1>
+    <p>Sri Lanka Train Guide, Window Seats & Stays</p>
 </header>
 
 <div class="container">
 
-    <!-- TAB 1: SCENIC ROUTE & BEST SEATS -->
-    <div id="tab-route" class="section active">
+    <!-- TAB 1: SCENIC ROUTES & WINDOW SEATS -->
+    <div id="scenic" class="tab-content active">
         <div class="card">
-            <h2>🧭 Best Window Seat Finder</h2>
-            <p>Choose your route to see which side of the train gives the best views:</p>
-            <select id="directionSelect" onchange="updateSeatRecommendation()">
-                <option value="kandy-ella">Kandy / Nanu Oya ➔ Ella / Badulla (Hill Country)</option>
-                <option value="ella-kandy">Badulla / Ella ➔ Nanu Oya / Kandy (Return)</option>
-                <option value="colombo-galle">Colombo ➔ Galle / Matara (Coastal Ocean Line)</option>
-                <option value="colombo-jaffna">Colombo ➔ Anuradhapura / Jaffna (Cultural Line)</option>
+            <h3>🪟 Best Window Seat Finder</h3>
+            <p>Select your train route to find which side has the best mountain, waterfall, or ocean views:</p>
+            <select id="routeSelect" onchange="updateSeatGuide()">
+                <option value="kandy-ella">Kandy ➔ Ella (Hill Country Line)</option>
+                <option value="ella-kandy">Ella ➔ Kandy (Return Hill Country)</option>
+                <option value="colombo-galle">Colombo ➔ Galle (Coastal Ocean Line)</option>
+                <option value="colombo-jaffna">Colombo ➔ Jaffna (Northern Line)</option>
             </select>
-            <div id="seatResult" class="seat-box"></div>
+            <div id="seatResult"></div>
         </div>
 
         <div class="card">
-            <h2>📸 Kandy – Ella Scenic Landmarks</h2>
-            <p>Keep your camera ready at these famous points along the 6.5-hour journey:</p>
-            <div class="timeline">
-                <div class="stop-item">
-                    <div class="stop-header">
-                        <span class="stop-title">1. Kandy & Peradeniya Junction</span>
-                        <span class="stop-time">0h 00m</span>
-                    </div>
-                    <p><strong>Pro Tip:</strong> Board 1 stop earlier at <strong>Peradeniya</strong> if you have an unreserved ticket to grab a window seat.</p>
-                </div>
-                <div class="stop-item">
-                    <div class="stop-header">
-                        <span class="stop-title">2. Hatton & St. Clair's Falls</span>
-                        <span class="stop-time">~2h 45m</span>
-                    </div>
-                    <span class="stop-view">👀 Right Side (Kandy ➔ Ella)</span>
-                    <p>Endless emerald tea plantations and views of St. Clair's Waterfall.</p>
-                </div>
-                <div class="stop-item">
-                    <div class="stop-header">
-                        <span class="stop-title">3. Nanu Oya (Nuwara Eliya)</span>
-                        <span class="stop-time">~4h 00m</span>
-                    </div>
-                    <p>Station for Nuwara Eliya ("Little England"). Try hot spicy snacks on the platform.</p>
-                </div>
-                <div class="stop-item">
-                    <div class="stop-header">
-                        <span class="stop-title">4. Pattipola Summit (1,898m)</span>
-                        <span class="stop-time">~4h 50m</span>
-                    </div>
-                    <span class="stop-view">⛰️ Highest Railway Station</span>
-                    <p>Cool misty mountain air—wear a light jacket here.</p>
-                </div>
-                <div class="stop-item">
-                    <div class="stop-header">
-                        <span class="stop-title">5. Demodara Loop & Nine Arch Bridge</span>
-                        <span class="stop-time">~6h 30m</span>
-                    </div>
-                    <span class="stop-view">🌉 Iconic Stone Viaduct</span>
-                    <p>Located right between Demodara and Ella stations.</p>
-                </div>
+            <h3>📍 Kandy to Ella Must-See Landmarks</h3>
+            <div class="timeline-item">
+                <strong>Nawalapitiya & Hatton (~2 hrs from Kandy)</strong>
+                <p>Endless emerald green tea estates begin here. Keep cameras ready on the right side.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>St. Clair's & Devon Falls (~2.5 hrs)</strong>
+                <p>Two of Sri Lanka's widest waterfalls visible right from the train window.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Pattipola Summit (~4.5 hrs)</strong>
+                <p>Highest railway station in Sri Lanka at 1,897m (6,226 ft) above sea level. Misty pine forests!</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Haputale & Idalgashinna Ridge (~5.5 hrs)</strong>
+                <p>Dramatic mountain drop-offs where you can see all the way to the southern coast on clear days.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Nine Arch Bridge (~6.5 hrs - before Demodara)</strong>
+                <p>Iconic colonial stone viaduct surrounded by jungle just before reaching Ella.</p>
             </div>
         </div>
     </div>
 
-    <!-- TAB 2: MUST-VISIT ATTRACTIONS & TOURS -->
-    <div id="tab-places" class="section">
+    <!-- TAB 2: PLACES & TOURS -->
+    <div id="places" class="tab-content">
         <div class="card">
-            <h2>🗺️ Must-Visit Places Near Train Stops</h2>
-            <p>Select a station city to explore top attractions & guided day tours:</p>
-            <select id="cityPlaceSelect" onchange="filterPlaces()">
-                <option value="ella">📍 Ella (End of Hill Country Line)</option>
-                <option value="kandy">📍 Kandy (Start of Hill Country Line)</option>
-                <option value="nuwara">📍 Nanu Oya / Nuwara Eliya</option>
-                <option value="galle">📍 Galle (Coastal Line)</option>
+            <h3>📸 Top Attractions & Guided Tours</h3>
+            <p>Explore must-visit spots near major train stations and book guided day trips:</p>
+            <select id="cityPlaceSelect" onchange="renderPlaces()">
+                <option value="ella">Ella Station Attractions</option>
+                <option value="kandy">Kandy Station Attractions</option>
+                <option value="nuwara">Nanu Oya (Nuwara Eliya)</option>
+                <option value="galle">Galle Station Attractions</option>
             </select>
-
-            <div id="placesContainer"></div>
         </div>
+        <div id="placesList"></div>
     </div>
 
     <!-- TAB 3: HOTELS & STAYS -->
-    <div id="tab-hotels" class="section">
+    <div id="hotels" class="tab-content">
         <div class="card">
-            <h2>🏨 Recommended Stays Near Stations</h2>
-            <p>Handpicked hotels & scenic homestays close to railway stations. Book early during peak season!</p>
-            <select id="hotelCitySelect" onchange="filterHotels()">
-                <option value="ella">🛏️ Ella Hotels & Mountain View Stays</option>
-                <option value="kandy">🛏️ Kandy Hotels & Boutique Stays</option>
-                <option value="nuwara">🛏️ Nuwara Eliya Tea Bungalows & Hotels</option>
-                <option value="galle">🛏️ Galle Fort & Beachfront Stays</option>
+            <h3>🏨 Handpicked Stays Near Stations</h3>
+            <p>Find verified hotels, scenic homestays, and boutique resorts close to the railway:</p>
+            <select id="cityHotelSelect" onchange="renderHotels()">
+                <option value="ella">Ella Hotels & Mountain Views</option>
+                <option value="kandy">Kandy Heritage Stays</option>
+                <option value="nuwara">Nuwara Eliya Colonial Stays</option>
+                <option value="galle">Galle Fort & Beach Stays</option>
             </select>
-
-            <div id="hotelsContainer"></div>
         </div>
+        <div id="hotelsList"></div>
 
-        <div class="card" style="background: #fffbeb; border-color: #fde68a;">
-            <h2>🤝 List Your Hotel, Cafe or Tuk-Tuk</h2>
-            <p>Local Sri Lankan business owners: Enter your details below to feature your stay or tour service to international tourists!</p>
-            <input type="text" id="bizName" placeholder="Business / Hotel Name (e.g., Ella View Villa)">
-            <input type="text" id="bizCity" placeholder="City / Nearest Station (e.g., Ella, Kandy)">
-            <input type="text" id="bizContact" placeholder="Your Phone / WhatsApp Number">
-            <button onclick="sendBusinessInquiry()" class="btn" style="background: #16a34a;">📩 Submit Listing Request</button>
-            <div id="bizStatus" style="margin-top:8px; font-size:0.85rem; color:#15803d; font-weight:600;"></div>
+        <div class="card" style="border-left-color: #d97706; background: #fffbeb;">
+            <h3>🤝 Own a Hotel, Cafe or Tour in Sri Lanka?</h3>
+            <p>Feature your property or transport service to thousands of international tourists using Ceylon Scenic Rails!</p>
+            <a href="#" onclick="contactAdmin()" class="btn btn-accent">💬 List Your Business via WhatsApp</a>
         </div>
     </div>
 
     <!-- TAB 4: TICKETS & TIMETABLES -->
-    <div id="tab-tickets" class="section">
+    <div id="tickets" class="tab-content">
         <div class="card">
-            <h2>💰 Ticket Price Estimator (Kandy ➔ Ella)</h2>
-            <select id="fareSelect" onchange="updateFare()">
-                <option value="1st">1st Class Reserved (AC / Observation)</option>
-                <option value="2nd_res">2nd Class Reserved (Best for Tourists)</option>
-                <option value="2nd_unres">2nd Class Unreserved (Station Counter)</option>
-                <option value="3rd_unres">3rd Class Unreserved (Budget Local)</option>
-            </select>
-            <div id="fareResult" class="conv-result">LKR 3,000 – 5,000 (≈ $10 – $17 USD)</div>
-        </div>
-
-        <div class="card">
-            <h2>🕒 Popular Tourist Train Times</h2>
-            <div class="stop-item">
-                <div class="stop-header">
-                    <span class="stop-title">Ella Odyssey (Tourist Express)</span>
-                    <span class="stop-time">07:00 AM (Kandy)</span>
-                </div>
-                <p>Pauses at waterfalls & Nine Arch Bridge for photos! Reserved seats only.</p>
-            </div>
-            <div class="stop-item">
-                <div class="stop-header">
-                    <span class="stop-title">Podi Menike (Colombo ➔ Ella)</span>
-                    <span class="stop-time">08:55 AM (Kandy)</span>
-                </div>
-                <p>Nanu Oya ~12:45 PM | Ella ~03:15 PM (1st, 2nd & 3rd Class).</p>
-            </div>
-            <div class="stop-item">
-                <div class="stop-header">
-                    <span class="stop-title">Udarata Menike (Colombo ➔ Ella)</span>
-                    <span class="stop-time">11:10 AM (Kandy)</span>
-                </div>
-                <p>Nanu Oya ~03:00 PM | Ella ~05:30 PM.</p>
-            </div>
-            <a href="https://seatreservation.railway.gov.lk/" target="_blank" class="btn">🌐 Official SL Railways Booking</a>
-            <a href="https://rdmns.lk/" target="_blank" class="btn btn-secondary">📍 Live Train Delays (RDMNS)</a>
-        </div>
-    </div>
-
-    <!-- TAB 5: TOOLKIT & SAFETY -->
-    <div id="tab-tools" class="section">
-        <div class="card">
-            <h2>💱 LKR Currency Converter</h2>
-            <input type="number" id="lkrInput" placeholder="Enter LKR (e.g., 5000)" oninput="convertCurrency()">
-            <div id="convResult" class="conv-result">≈ $0.00 USD | €0.00 EUR</div>
-        </div>
-
-        <div class="card">
-            <h2>🎒 Packing Checklist & Emergency</h2>
-            <div id="checklistContainer">
-                <label class="check-item"><input type="checkbox" onchange="saveChecklist()"> Passport & Printed/PDF Train Ticket</label>
-                <label class="check-item"><input type="checkbox" onchange="saveChecklist()"> Warm Jacket (Cold near Pattipola/Nuwara Eliya)</label>
-                <label class="check-item"><input type="checkbox" onchange="saveChecklist()"> Small LKR Notes for Snacks & Tuk-Tuks</label>
-                <label class="check-item"><input type="checkbox" onchange="saveChecklist()"> Power Bank & Offline Maps</label>
-            </div>
-            <p style="margin-top:10px; font-size:0.85rem; color:#991b1b;"><strong>🚨 Emergency Contacts:</strong> Tourist Police: <strong>1912</strong> | General Police: <strong>119</strong> | Ambulance: <strong>1990</strong></p>
-        </div>
-
-        <div class="ad-banner">
-            [Google AdMob Banner Space - Ready for Monetization]
-        </div>
-    </div>
-
-</div>
-
-<nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('tab-route', this)">
-        <span class="nav-icon">🏔️</span>
-        <span>Scenic</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('tab-places', this)">
-        <span class="nav-icon">📸</span>
-        <span>Places</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('tab-hotels', this)">
-        <span class="nav-icon">🏨</span>
-        <span>Hotels</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('tab-tickets', this)">
-        <span class="nav-icon">🎟️</span>
-        <span>Tickets</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('tab-tools', this)">
-        <span class="nav-icon">🎒</span>
-        <span>Toolkit</span>
-    </button>
-</nav>
-
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-    }
-
-    const ADMIN_WHATSAPP = "94700000000";
-    const BOOKING_AFFILIATE_BASE = "https://www.booking.com/searchresults.html?ss=";
-    const TOURS_AFFILIATE_BASE   = "https://www.getyourguide.com/s/?q=";
-
-    const placesData = {
-        ella: [
-            { name: "Nine Arch Bridge", fee: "Free Entry", desc: "Iconic colonial-era stone viaduct surrounded by lush jungle. Best visited at 09:30 AM or 03:30 PM to see trains cross.", query: "Ella+Sri+Lanka+Nine+Arch+Bridge+Tour" },
-            { name: "Little Adam's Peak", fee: "Free Entry", desc: "Easy 45-minute hike offering breathtaking panoramic views of Ella Rock and tea valleys.", query: "Ella+Sri+Lanka+Little+Adams+Peak+Tour" },
-            { name: "Ravana Falls & Cave", fee: "Free (Waterfall)", desc: "Dramatic 25-meter cascading waterfall located 10 minutes by tuk-tuk from Ella town.", query: "Ravana+Falls+Ella+Sri+Lanka" }
-        ],
-        kandy: [
-            { name: "Temple of the Sacred Tooth Relic", fee: "~LKR 2,000 (Foreign)", desc: "UNESCO World Heritage site and the most sacred Buddhist temple in Sri Lanka.", query: "Kandy+Temple+of+the+Tooth+Tour" },
-            { name: "Royal Botanic Gardens, Peradeniya", fee: "~LKR 3,000 (Foreign)", desc: "147-acre historic garden featuring giant bamboo, orchids, and royal palm avenues—right near Peradeniya station.", query: "Peradeniya+Botanical+Gardens+Kandy" },
-            { name: "Kandy View Point (Arthur's Seat)", fee: "Free Entry", desc: "Overlooks Kandy Lake and the city center; ideal at sunset.", query: "Kandy+City+Tour+Sri+Lanka" }
-        ],
-        nuwara: [
-            { name: "Pedro Tea Estate & Factory", fee: "~LKR 1,000–2,000", desc: "Guided tour showing how world-famous Ceylon tea is picked and processed.", query: "Nuwara+Eliya+Tea+Factory+Tour" },
-            { name: "Gregory Lake Park", fee: "~LKR 500–1,000", desc: "Scenic lakeside promenade with boat rides, pony rides, and mountain views.", query: "Nuwara+Eliya+Sri+Lanka+Tour" },
-            { name: "Horton Plains & World's End", fee: "~$35–$45 USD (Park Fee)", desc: "Early morning cloud-forest hike ending at a sheer 880m cliff drop.", query: "Horton+Plains+Worlds+End+Tour" }
-        ],
-        galle: [
-            { name: "Galle Dutch Fort (UNESCO)", fee: "Free Entry", desc: "17th-century coastal fortress with cobblestone streets, cafes, boutique shops, and sunset rampart walks.", query: "Galle+Fort+Walking+Tour+Sri+Lanka" },
-            { name: "Unawatuna & Jungle Beach", fee: "Free Entry", desc: "Calm turquoise bay ideal for swimming and snorkeling, 15 minutes from Galle station.", query: "Unawatuna+Snorkeling+Tour+Galle" }
-        ]
-    };
-
-    const hotelsData = {
-        ella: [
-            { name: "98 Acres Resort & Spa", tier: "Luxury ($$$)", badge: "Top Rated", desc: "Stunning eco-luxury chalets set on a scenic tea estate overlooking Little Adam's Peak.", search: "98+Acres+Resort+Ella+Sri+Lanka" },
-            { name: "Mountain Heavens Ella", tier: "Mid-Range ($$)", badge: "Great View", desc: "Famous for direct balcony views of Ella Gap and waterfall.", search: "Mountain+Heavens+Ella+Sri+Lanka" },
-            { name: "Ella Eco & Budget Homestays", tier: "Budget ($)", badge: "Near Station", desc: "Clean, friendly family-run guesthouses within 5 minutes walk from Ella Railway Station.", search: "Hotels+near+Ella+Railway+Station+Sri+Lanka" }
-        ],
-        kandy: [
-            { name: "The Radh Hotel Kandy", tier: "Luxury ($$$)", badge: "City Center", desc: "Modern boutique luxury steps away from the Temple of the Tooth and Kandy Lake.", search: "The+Radh+Hotel+Kandy+Sri+Lanka" },
-            { name: "Cinnamon Citadel Kandy", tier: "Resort ($$$)", badge: "Riverside", desc: "Peaceful riverside retreat along the Mahaweli River.", search: "Cinnamon+Citadel+Kandy+Sri+Lanka" },
-            { name: "Kandy Station Backpacker & Stays", tier: "Budget ($)", badge: "Walk to Train", desc: "Convenient hotels near Kandy Railway Station for early morning train departures.", search: "Hotels+near+Kandy+Railway+Station+Sri+Lanka" }
-        ],
-        nuwara: [
-            { name: "The Grand Hotel Nuwara Eliya", tier: "Heritage Luxury ($$$)", badge: "Iconic", desc: "Historic colonial mansion with manicured gardens and fine dining.", search: "The+Grand+Hotel+Nuwara+Eliya" },
-            { name: "Nanu Oya & Nuwara Eliya Cottages", tier: "Mid-Range / Budget ($-$$)", badge: "Cozy", desc: "Warm mountain cottages and hotels close to Nanu Oya station and town center.", search: "Hotels+in+Nuwara+Eliya+Sri+Lanka" }
-        ],
-        galle: [
-            { name: "Galle Fort Heritage Boutique Hotels", tier: "Luxury / Mid ($$-$$$)", badge: "Inside Fort", desc: "Restored Dutch colonial villas inside the historic Galle Fort walls.", search: "Hotels+inside+Galle+Fort+Sri+Lanka" },
-            { name: "Unawatuna Beachfront Resorts", tier: "Mid-Range / Budget ($-$$)", badge: "Beachfront", desc: "Relaxing oceanfront stays minutes away from Galle train station.", search: "Beach+Hotels+Unawatuna+Galle" }
-        ]
-    };
-
-    function sendBusinessInquiry() {
-        const name = document.getElementById('bizName').value.trim();
-        const city = document.getElementById('bizCity').value.trim();
-        const contact = document.getElementById('bizContact').value.trim();
-        if (!name || !city) {
-            alert("Please enter your Business Name and City.");
-            return;
-        }
-        const msg = encodeURIComponent(`Hello! I want to list my business on Ceylon Scenic Rails App.
-Name: ${name}
-City: ${city}
-Contact: ${contact}`);
-        window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
-        document.getElementById('bizStatus').innerText = "✅ Opening WhatsApp to send your listing request!";
-    }
-
-    function filterPlaces() {
-        const city = document.getElementById('cityPlaceSelect').value;
-        const container = document.getElementById('placesContainer');
-        container.innerHTML = '';
-        placesData[city].forEach(p => {
-            container.innerHTML += `
-                <div class="place-card">
-                    <h3><span>${p.name}</span> <span class="price-tag">${p.fee}</span></h3>
-                    <p>${p.desc}</p>
-                    <a href="${TOURS_AFFILIATE_BASE}${p.query}" target="_blank" class="btn btn-gyg">🎟️ Check Guided Tours & Tickets</a>
-                </div>
-            `;
-        });
-    }
-
-    function filterHotels() {
-        const city = document.getElementById('hotelCitySelect').value;
-        const container = document.getElementById('hotelsContainer');
-        container.innerHTML = '';
-        hotelsData[city].forEach(h => {
-            container.innerHTML += `
-                <div class="place-card">
-                    <h3><span>${h.name}</span> <span class="sponsored-badge">${h.badge}</span></h3>
-                    <p style="font-weight:600; color:#d97706; font-size:0.8rem; margin-bottom:4px;">${h.tier}</p>
-                    <p>${h.desc}</p>
-                    <a href="${BOOKING_AFFILIATE_BASE}${h.search}" target="_blank" class="btn btn-booking">🏨 Check Prices on Booking.com</a>
-                </div>
-            `;
-        });
-    }
-
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-        window.scrollTo(0, 0);
-    }
-
-    function updateSeatRecommendation() {
-        const dir = document.getElementById('directionSelect').value;
-        const box = document.getElementById('seatResult');
-        if (dir === 'kandy-ella') {
-            box.innerHTML = `
-                <div class="seat-side">
-                    <h4>⬅️ Left Side</h4>
-                    <span>Best after Nuwara Eliya</span>
-                </div>
-                <div class="seat-side best">
-                    <h4>➡️ Right Side (BEST ⭐)</h4>
-                    <span>Best views from Kandy to Nuwara Eliya & waterfalls</span>
-                </div>
-            `;
-        } else if (dir === 'ella-kandy') {
-            box.innerHTML = `
-                <div class="seat-side best">
-                    <h4>⬅️ Left Side (BEST ⭐)</h4>
-                    <span>Best views of valleys, tea estates & waterfalls</span>
-                </div>
-                <div class="seat-side">
-                    <h4>➡️ Right Side</h4>
-                    <span>Good ridge views near Haputale</span>
-                </div>
-            `;
-        } else if (dir === 'colombo-galle') {
-            box.innerHTML = `
-                <div class="seat-side">
-                    <h4>⬅️ Left Side</h4>
-                    <span>Towns & palm trees</span>
-                </div>
-                <div class="seat-side best">
-                    <h4>➡️ Right Side (BEST ⭐)</h4>
-                    <span>Direct Indian Ocean & beach views!</span>
-                </div>
-            `;
-        } else {
-            box.innerHTML = `
-                <div class="seat-side best">
-                    <h4>⬅️ Left & ➡️ Right</h4>
-                    <span>Both sides offer great views of ancient stupas, lakes & paddy fields!</span>
-                </div>
-            `;
-        }
-    }
-
-    function updateFare() {
-        const type = document.getElementById('fareSelect').value;
-        const res = document.getElementById('fareResult');
-        const fares = {
-            '1st': 'LKR 3,000 – 5,000 (≈ $10 – $17 USD)',
-            '2nd_res': 'LKR 2,000 – 3,000 (≈ $7 – $10 USD)',
-            '2nd_unres': 'LKR 600 (≈ $2.05 USD)',
-            '3rd_unres': 'LKR 300 (≈ $1.00 USD)'
-        };
-        res.innerText = fares[type];
-    }
-
-    function convertCurrency() {
-        const lkr = parseFloat(document.getElementById('lkrInput').value) || 0;
-        const usd = (lkr / 295).toFixed(2);
-        const eur = (lkr / 315).toFixed(2);
-        document.getElementById('convResult').innerText = `≈ $${usd} USD | €${eur} EUR`;
-    }
-
-    function saveChecklist() {
-        const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
-        const states = Array.from(checkboxes).map(cb => cb.checked);
-        localStorage.setItem('ceylonRailsChecklist', JSON.stringify(states));
-    }
-
-    function loadChecklist() {
-        const saved = JSON.parse(localStorage.getItem('ceylonRailsChecklist'));
-        if (saved) {
-            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
-            checkboxes.forEach((cb, i) => {
-                if (saved[i]) cb.checked = true;
-            });
-        }
-    }
-
-    updateSeatRecommendation();
-    filterPlaces();
-    filterHotels();
-    updateFare();
-    loadChecklist();
-</script>
-
-</body>
-</html>
+            <h3>🎟️ Train Classes & Ticket Guide</h3>
+            <p><strong>1st Class (Reserved):</strong> Air-conditioned, sealed windows (cannot open for photos), ~LKR 3,000 ($10).</p>
+            <p style="margin-top:6px;"><strong>2nd Class (Best for Photos!):</strong> Fans, comfortable seats, <em>windows open wide</em>, ~LKR 1,200–2,000 ($4–$7).</p>
